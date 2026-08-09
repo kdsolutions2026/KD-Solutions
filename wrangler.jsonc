@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kdsolutions-site",
+  "account_id": "197467f646ab10c115b0c6e4e70de305",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-08-07",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "CONTACT_TO_EMAIL": "comercial.kdsolutions@gmail.com",
+    "RESEND_FROM_EMAIL": "onboarding@resend.dev"
+  },
+  "routes": [
+    {
+      "pattern": "kdsolutionsweb.com.br",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.kdsolutionsweb.com.br",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
