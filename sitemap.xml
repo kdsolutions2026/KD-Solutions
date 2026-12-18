@@ -4,7 +4,7 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kdsolutionsweb.com.br/</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-08-21</lastmod>
     <image:image>
       <image:loc>https://kdsolutionsweb.com.br/assets/images/kd-logo-mark.svg</image:loc>
     </image:image>
@@ -15,19 +15,19 @@
       <image:loc>https://kdsolutionsweb.com.br/assets/images/kaleo-profile.jpg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-fama-eletromotores.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-becker.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-rayanni.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-fortart.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-mayle-store.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-pousada.jpg</image:loc>
+      <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-dashboard-clinica-estetica.png</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-estoque-fortart.jpg</image:loc>
@@ -39,4 +39,19 @@
       <image:loc>https://kdsolutionsweb.com.br/assets/images/portfolio-dashboard-vendas.svg</image:loc>
     </image:image>
   </url>
+  <url><loc>https://kdsolutionsweb.com.br/servicos.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/portfolio.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/orcamento.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/servicos/sites-e-lojas.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/servicos/automacao.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/servicos/dashboards.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/servicos/social-media.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/projetos/fama-eletromotores.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/projetos/becker.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/projetos/rayanni.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/projetos/mayle-store.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/projetos/dashboard-clinica-estetica.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/projetos/estoque-fort-art.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/projetos/dashboard-de-vendas.html</loc></url>
+  <url><loc>https://kdsolutionsweb.com.br/projetos/painel-analitico-360.html</loc></url>
 </urlset>

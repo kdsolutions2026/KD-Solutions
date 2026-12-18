@@ -1,0 +1,38 @@
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Dependencias e builds locais
+node_modules/
+dist/
+build/
+public/
+.vercel/
+.wrangler/
+arquivos-nao-utilizados/
+
+# Logs e arquivos temporarios
+*.log
+*.tmp
+*.bak
+*.swp
+docs/google-business-cover/artifact-build-manifest.json
+
+# Ambiente local
+.env
+.env.*
+
+.vercel
+.env*
+
+!.env.example
+.dev.vars*
+*.key
+*.pem
+*.p12
+*.pfx
+.npmrc
+*.zip

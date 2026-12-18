@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orçamento guiado | KD-Solutions</title>
+    <meta name="description" content="Monte uma mensagem de orçamento para a KD-Solutions. Escolha o serviço, descreva o objetivo e informe o prazo desejado.">
+    <meta name="theme-color" content="#030712">
+    <link rel="canonical" href="https://kdsolutionsweb.com.br/orcamento.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/interactive.css">
+    <script src="assets/js/consent.js" defer></script>
+    <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/quote-builder.js" defer></script>
+</head>
+<body class="loaded inner-page">
+    <a class="page-skip" href="#conteudo">Pular para o conteúdo</a>
+    <header class="header" id="header">
+        <div class="header__container">
+            <a href="index.html" class="logo"><img class="logo__mark" src="assets/images/kd-logo-mark.svg" width="30" height="30" alt=""> KD-Solutions</a>
+            <button class="nav__toggle" id="navToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><i class="fas fa-bars" aria-hidden="true"></i></button>
+            <nav class="nav" aria-label="Navegação principal">
+                <ul class="nav__links" id="navLinks">
+                    <li><a href="index.html" class="nav__link">Início</a></li>
+                    <li><a href="servicos.html" class="nav__link">Serviços</a></li>
+                    <li><a href="portfolio.html" class="nav__link">Portfólio</a></li>
+                    <li><a href="index.html#processo" class="nav__link">Processo</a></li>
+                    <li><a href="index.html#contato" class="nav__link">Contato</a></li>
+                </ul>
+            </nav>
+            <a class="nav__btn" href="https://wa.me/5517988457667?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KD-Solutions%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
+        </div>
+    </header>
+    <main class="page-main section" id="conteudo" tabindex="-1">
+        <nav class="page-crumb" aria-label="Caminho da página">
+            <ol>
+                <li><a href="index.html">Início</a></li>
+                <li aria-current="page">Orçamento guiado</li>
+            </ol>
+        </nav>
+        <div class="page-intro">
+            <h1>Orçamento guiado</h1>
+            <p>Conte um pouco sobre o que sua empresa precisa. A gente monta a mensagem para você revisar e enviar pelo WhatsApp.</p>
+        </div>
+
+        <div data-quote-fallback>
+            <a class="btn btn--primary" href="https://wa.me/5517988457667?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KD-Solutions%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="quote-builder" data-quote-builder hidden>
+            <section class="page-panel quote-fields" data-quote-fields aria-labelledby="quote-fields-title">
+                <h2 id="quote-fields-title">Sobre o projeto</h2>
+                <p class="interactive-note">Todos os campos são opcionais.</p>
+
+                <div class="interactive-field">
+                    <label for="quote-service">Qual serviço você procura?</label>
+                    <select id="quote-service" name="servico">
+                        <option value="">Selecione um serviço</option>
+                        <option value="sites-e-lojas">Sites e lojas online</option>
+                        <option value="automacao">Automação e sistemas</option>
+                        <option value="dashboards">Dashboards</option>
+                        <option value="social-media">Social media</option>
+                        <option value="indefinido">Ainda não sei</option>
+                    </select>
+                </div>
+
+                <div class="interactive-field">
+                    <label for="quote-objective">O que você quer resolver?</label>
+                    <textarea id="quote-objective" name="objetivo" rows="3" maxlength="400" placeholder="Ex.: organizar os pedidos de orçamento que chegam pelo WhatsApp."></textarea>
+                </div>
+
+                <div class="interactive-field">
+                    <label for="quote-deadline">Qual é o prazo desejado?</label>
+                    <select id="quote-deadline" name="prazo">
+                        <option value="">Selecione um prazo</option>
+                        <option value="ate-30-dias">Até 30 dias</option>
+                        <option value="1-a-3-meses">De 1 a 3 meses</option>
+                        <option value="mais-de-3-meses">Mais de 3 meses</option>
+                        <option value="a-definir">Ainda estou definindo</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="page-panel quote-preview" aria-labelledby="quote-preview-title">
+                <h2 id="quote-preview-title">Sua mensagem</h2>
+                <p class="interactive-note">A mensagem muda conforme você preenche os campos.</p>
+                <p class="quote-preview__message" data-quote-message>Olá! Vim pelo site da KD-Solutions e gostaria de um orçamento.</p>
+                <a class="btn btn--primary" data-quote-whatsapp href="https://wa.me/5517988457667?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KD-Solutions%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Abrir no WhatsApp <i class="fab fa-whatsapp" aria-hidden="true"></i><span class="page-sr"> (abre em nova aba)</span></a>
+                <p class="interactive-note">Você ainda pode editar a mensagem no WhatsApp antes de enviar.</p>
+            </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer__bottom">
+            <a href="index.html" class="footer__logo"><img src="assets/images/kd-logo-mark.svg" width="32" height="32" alt=""><span>KD-Solutions</span></a>
+            <div class="footer__legal-links">
+                <a href="servicos.html">Serviços</a>
+                <a href="portfolio.html">Portfólio</a>
+                <a href="politica-de-privacidade.html">Privacidade</a>
+                <a href="termos-de-uso.html">Termos de Uso</a>
+                <button type="button" data-cookie-preferences>Preferências de cookies</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

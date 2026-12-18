@@ -3,14 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "predev": "npm run build",
-    "dev": "wrangler dev",
-    "test": "node --test",
-    "predeploy": "npm run test && npm run build",
-    "deploy": "wrangler deploy"
-  },
-  "devDependencies": {
-    "wrangler": "^4.0.0"
+    "test": "node --test test/vercel-contact.test.js",
+    "predeploy": "npm run test",
+    "deploy": "npx vercel deploy --prod --yes"
   }
 }
