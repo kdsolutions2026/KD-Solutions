@@ -1,51 +1,65 @@
-# KD-Solutions
+# KD Solutions
 
-[Visitar o site](https://kdsolutionsweb.com.br/) · [Ver o portfólio](https://kdsolutionsweb.com.br/portfolio.html) · [Montar um orçamento](https://kdsolutionsweb.com.br/orcamento.html)
+[Site oficial](https://kdsolutionsweb.com.br/) · [Portfólio](https://kdsolutionsweb.com.br/portfolio.html) · [Orçamento guiado](https://kdsolutionsweb.com.br/orcamento.html) · [Testes da API](test/vercel-contact.test.js)
 
-Site institucional da KD-Solutions em HTML, CSS e JavaScript. As 18 páginas são estáticas e a Vercel executa uma função em Node.js para processar o formulário de contato. Não há etapa de compilação.
+O site da KD Solutions apresenta serviços de desenvolvimento, automação e dados. O visitante pode montar um pedido de orçamento para o WhatsApp ou enviar uma mensagem por e-mail pelo formulário de contato.
 
-## Por onde começar a leitura
+As 18 páginas usam **HTML, CSS e JavaScript** sem etapa de compilação. Uma função em **Node.js na Vercel** processa o contato por e-mail. Os oito [estudos de projeto](projetos/) descrevem trabalhos da equipe. Cada aplicação de cliente tem seu próprio repositório.
 
-| Recurso | Implementação |
-| --- | --- |
-| Filtros do portfólio e menu de navegação | [navigation.js](assets/js/navigation.js) e [portfolio.html](portfolio.html) |
-| Orçamento guiado | [quote-builder.js](assets/js/quote-builder.js) monta a mensagem para o WhatsApp a partir das escolhas do visitante. |
-| Estimativa de tempo em tarefas repetitivas | [task-estimate.js](assets/js/task-estimate.js) calcula o tempo semanal e mensal na [página de automação](servicos/automacao.html). |
-| Preferências de privacidade | [consent.js](assets/js/consent.js) registra a escolha do visitante no navegador. |
-| Formulário de contato | [main.js](assets/js/main.js) envia os dados para [api/contact.js](api/contact.js), que valida a solicitação e chama o Resend. |
+## Dois caminhos para falar com a equipe
 
-As páginas em [projetos/](projetos/) apresentam oito trabalhos do portfólio. Este repositório contém o site institucional da KD-Solutions. O código dos sistemas dos clientes fica em projetos separados.
+| Fluxo | Como funciona | Código |
+| --- | --- | --- |
+| Orçamento pelo WhatsApp | A escolha do serviço, do objetivo e do prazo atualiza a prévia da mensagem. O endereço do botão inclui apenas os campos preenchidos. | [Página de orçamento](orcamento.html) e [montagem da mensagem](assets/js/quote-builder.js) |
+| Contato por e-mail | O navegador envia JSON para `POST /api/contact`. A função valida os dados, prepara o HTML do e-mail e chama o Resend. A equipe pode responder diretamente ao remetente. | [Formulário](assets/js/main.js) e [função de contato](api/contact.js) |
 
-## Executar localmente
+A chave do Resend permanece no servidor. A função verifica a origem da solicitação, limita o corpo a 16.000 bytes e escapa o texto do visitante antes de incluí-lo no HTML.
 
-Para explorar as páginas, abra [index.html](index.html) em um navegador. Alguns recursos visuais são carregados por CDN e precisam de conexão com a internet.
+## Executar e testar
 
-Com Node.js e npm instalados, execute os [testes da API](test/vercel-contact.test.js) na raiz do projeto.
+Abra `index.html` no navegador para explorar as páginas. Alguns recursos visuais vêm de uma CDN e precisam de internet. Para testar o orçamento sem iniciar uma conversa, abra `orcamento.html`, selecione um serviço e um prazo e confira a prévia antes de clicar no link externo.
+
+Com Node.js e npm instalados, execute na raiz do repositório o comando abaixo.
 
 ```sh
 npm test
 ```
 
-Os testes simulam a chamada ao Resend e verificam o envio válido e a rejeição de uma origem externa. Eles dispensam credenciais e não enviam e-mails.
+Os [testes de contato](test/vercel-contact.test.js) simulam o Resend. Eles verificam um envio válido e a rejeição de uma origem externa, sem chave de API e sem enviar e-mails.
 
-## Testar o formulário com a Vercel
+### Contrato do formulário
 
-Para testar um envio real, use um projeto de desenvolvimento e um endereço de destino sob seu controle. Copie [`.env.example`](.env.example) para `.env.local` e preencha as variáveis no ambiente local.
+Exemplo de corpo JSON com dados fictícios para `POST /api/contact`.
 
-| Variável | Uso |
-| --- | --- |
-| `RESEND_API_KEY` | Chave privada de envio do Resend, lida apenas pela função no servidor. |
-| `CONTACT_TO_EMAIL` | Destinatário. Se omitido, a função usa o e-mail comercial da KD-Solutions. |
-| `RESEND_FROM_EMAIL` | Remetente autorizado no Resend. O valor padrão é `onboarding@resend.dev`. |
-
-```sh
-npx vercel dev
+```json
+{
+  "nome": "Cliente de teste",
+  "email": "cliente@example.com",
+  "servico": "Automação",
+  "mensagem": "Quero automatizar um relatório semanal."
+}
 ```
 
-O navegador envia JSON para `POST /api/contact`. A função limita o tamanho da solicitação, valida os campos, escapa o texto usado no HTML do e-mail e devolve uma resposta sem os detalhes internos do provedor.
+O formulário exige nome, e-mail e mensagem. Telefone e serviço são opcionais. A [função](api/contact.js) define os serviços aceitos e retorna `400` para campos inválidos, `403` para origem recusada e `502` se o provedor de e-mail falhar.
 
-Em produção, configure os valores no ambiente do projeto na Vercel. Mantenha chaves, arquivos de ambiente locais e a pasta `.vercel/` fora do controle de versão.
+### Envio real em desenvolvimento
+
+Para testar a integração, copie [`.env.example`](.env.example) para `.env.local` e configure um destinatário sob seu controle em um projeto de desenvolvimento.
+
+| Variável | Finalidade |
+| --- | --- |
+| `RESEND_API_KEY` | Chave privada de envio, lida pela função. |
+| `CONTACT_TO_EMAIL` | Destinatário de teste. Sem esse valor, a função usa o endereço comercial da KD. |
+| `RESEND_FROM_EMAIL` | Remetente autorizado no Resend. O padrão é `onboarding@resend.dev`. |
+
+Execute `npx vercel dev` na raiz e abra o endereço indicado pelo terminal. O envio pelo formulário usa o provedor real. Mantenha credenciais, arquivos locais de ambiente e a pasta `.vercel/` fora do Git.
+
+## Outros pontos de entrada
+
+- [Navegação e portfólio](assets/js/navigation.js) — menu e filtros da [lista de projetos](portfolio.html).
+- [Estimativa de tempo](assets/js/task-estimate.js) — cálculo semanal e mensal de tarefas repetitivas na [página de automação](servicos/automacao.html).
+- [Preferências de privacidade](assets/js/consent.js) — registro da escolha do visitante no navegador.
 
 ## Publicação
 
-A versão em produção é publicada manualmente. A regra em [vercel.json](vercel.json) impede que commits na branch `main` iniciem um deploy automático pela integração com o GitHub.
+A publicação em produção é manual. A [configuração da Vercel](vercel.json) desativa o deploy automático da branch `main`. Configure as variáveis do ambiente de produção diretamente no projeto da Vercel.
